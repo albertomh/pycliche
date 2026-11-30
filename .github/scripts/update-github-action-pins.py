@@ -109,10 +109,8 @@ def update_file(path: Path) -> bool:
 
         repo = match.group("repo")
         tag = latest_tag(repo, match.group("ref"))
-        suffix = match.group("suffix").rstrip()
-        replacement = f"{match.group('prefix')}{match.group('repo')}@{tag}{suffix}"
-        newline = "\n" if line.endswith("\n") else ""
-        updated_line = USES_RE.sub(replacement, line.rstrip("\n")) + newline
+        start, end = match.span("ref")
+        updated_line = line[:start] + tag + line[end:]
         changed = changed or updated_line != line
         updated_lines.append(updated_line)
 
