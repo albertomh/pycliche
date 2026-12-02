@@ -17,4 +17,4 @@ runs:
         # Skip hook since it causes issues when merging PRs, and already enforced by GitHub config.
         echo "SKIP=no-commit-to-branch" >> "$GITHUB_ENV"
       shell: bash
-    - uses: j178/prek-action@v3.1.1 # zizmor: ignore[unpinned-uses]
+    - uses: j178/prek-action@v3.1.2 # zizmor: ignore[unpinned-uses]
