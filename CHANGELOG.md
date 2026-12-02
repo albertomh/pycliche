@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 This file is automatically updated by Release Please.
 
+## [2.35.0](https://github.com/albertomh/pycliche/compare/v2.34.0...v2.35.0) (2026-12-02)
+
+
+### Features
+
+* Switch from mypy to ty as type checker ([#281](https://github.com/albertomh/pycliche/issues/281)) ([8024b7c](https://github.com/albertomh/pycliche/commit/8024b7c635da310c19db52585ecf638aa952d6d6))
+
+
+### Bug Fixes
+
+* **ci:** Preserve comments when updating action references ([#279](https://github.com/albertomh/pycliche/issues/279)) ([834503f](https://github.com/albertomh/pycliche/commit/834503f1010013efa27e8e03c62158df61b7f22e))
+
 ## [2.34.0](https://github.com/albertomh/pycliche/compare/v2.33.1...v2.34.0) (2026-11-24)
 
 
