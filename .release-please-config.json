@@ -7,5 +7,12 @@
     "plugins": [
         "sentence-case"
     ],
-    "release-type": "python"
+    "release-type": "python",
+    "extra-files": [
+        {
+            "type": "toml",
+            "path": "uv.lock",
+            "jsonpath": "$.package[?(@.name.value=='pycliche')].version"
+        }
+    ]
 }
