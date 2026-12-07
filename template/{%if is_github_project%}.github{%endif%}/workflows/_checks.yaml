@@ -4,24 +4,26 @@
 # ```
 # jobs:
 #   checks:
-#     uses: ./.github/workflows/_checks.yaml
+#     uses: $/.github/workflows/_checks.yaml
 # ```
 name: Pre-build checks
 
 on:
+  push:
+    branches: [main]
   workflow_call:
+
+permissions:
+  contents: read
 
 jobs:
   lockfile:
     runs-on: ubuntu-slim
-    env:
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - run: gh extension install github/gh-actions-lock --pin v0.4.1
-      - run: gh actions-lock --verify
+      - uses: github/gh-actions-lock@verify/v0.5.1
 
   pre_commit:
     runs-on: ubuntu-26.04
@@ -80,7 +82,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           version: "0.12.9"
           enable-cache: true

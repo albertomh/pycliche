@@ -191,7 +191,7 @@ gh extension install github/gh-actions-lock
 gh actions-lock
 ```
 
-The `lockfile` CI job runs `gh actions-lock --verify` on every check. Local composite
+The `lockfile` CI job runs the gh-actions-lock verify action on every check. Local composite
 actions use the `$/.github/...` syntax so their dependencies can be locked. The
 extension pin in that CI job (`v0.4.1`) is intentionally explicit and must be updated
 manually when appropriate.
