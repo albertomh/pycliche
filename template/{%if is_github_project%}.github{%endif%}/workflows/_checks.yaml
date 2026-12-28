@@ -47,7 +47,7 @@ jobs:
         with:
           path: .nox-sessions.json
           key: nox-sessions-${{ runner.os }}-${{ hashFiles('noxfile.py', 'pyproject.toml') }}
-      - uses: wntrblm/nox@2026.10.20
+      - uses: wntrblm/nox@2026.12.24
         if: steps.cache-nox-sessions.outputs.cache-hit != 'true'
       - id: set-matrix
         shell: bash
@@ -86,7 +86,7 @@ jobs:
         with:
           version: "0.12.9"
           enable-cache: true
-      - uses: wntrblm/nox@2026.10.20
+      - uses: wntrblm/nox@2026.12.24
       - run: nox --session "$NOX_SESSION"
         env:
           NOX_SESSION: ${{ matrix.session }}
